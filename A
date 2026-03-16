@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для Карины ❤️</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    overflow:hidden;
+    color:white;
+}
+
+.card{
+    text-align:center;
+    background:rgba(0,0,0,0.35);
+    padding:40px;
+    border-radius:20px;
+    animation:fadeIn 2s ease;
+}
+
+h1{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:22px;
+    line-height:1.6;
+}
+
+button{
+    margin-top:25px;
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:white;
+    color:#ff4f7b;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* сердечки */
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-110vh) scale(1.5);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>Карина ❤️</h1>
+
+<p>
+Прости пожалуйста за всё.<br>
+Я правда тебя люблю и очень ценю. ❤️<br>
+Надеюсь, ты сможешь меня простить.
+</p>
+
+<button onclick="alert('Я правда люблю тебя ❤️')">
+Нажми
+</button>
+
+</div>
+
+<script>
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*30)+"px";
+    heart.style.animationDuration=(4+Math.random()*3)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},7000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
